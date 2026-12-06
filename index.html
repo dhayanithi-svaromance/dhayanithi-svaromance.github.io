@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dhayanithi A — Audio AI &amp; Indian Music Tech</title>
+  <title>Dhayanithi A — SVAROMANCE · Audio AI &amp; Indian Music Tech</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script src="assets/js/theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css?v=5">
+  <script src="assets/js/theme.js?v=5"></script>
 </head>
 <body>
   <header class="navbar">
@@ -19,17 +19,20 @@
         <a href="/projects/">projects</a>
         <a href="/cv/">cv</a>
         <a href="/talks/">talks</a>
-        <button id="theme-toggle" class="theme-btn" type="button">light</button>
+        <button id="theme-toggle" class="theme-btn" type="button">twilight</button>
       </nav>
     </div>
   </header>
 
   <main class="container page-wrap">
-    <header class="post-header">
-      <span class="eyebrow">SVAROMANCE · Audio AI · Indian Music Computing</span>
-      <h1 class="post-title">Dhayanithi A</h1>
+    <header class="hero-banner">
+      <span class="eyebrow"><span id="morph-brand">SVAROMANCE</span> · Audio AI · Indian Music Computing</span>
+      <div id="script-morph-host" class="script-morph-host" role="button" tabindex="0" title="Click to morph script">
+        <h1 id="morph-name" class="post-title">Dhayanithi A</h1>
+        <span class="morph-hint">script: <strong id="morph-lang">English</strong> · click to morph</span>
+      </div>
       <p class="post-desc">
-        Audio AI &amp; Music Tech Engineer · Intern at <strong>Pitch Innovations</strong> · B.Tech AIML (2022–2026)
+        Audio AI &amp; Music Tech Engineer · Intern at <strong>Pitch Innovations</strong> · ISMIR 2026 Volunteer · ADCx India 2025 Speaker
       </p>
     </header>
 
@@ -39,7 +42,7 @@
           I build signal-level audio models, Music Information Retrieval (MIR) systems, and developer tools under my personal audio-tech identity <strong>SVAROMANCE</strong> (inspired by Valerio Velardo / <em>Musikalkemist</em>), focusing on <strong>AI Audio</strong>, <strong>Agentic Audio Product Development</strong>, and <strong>Indian Classical Music</strong>.
         </p>
         <p>
-          Previously at Bannari Amman Institute of Technology's <strong>Computational Epigraphy and Music Technology Lab</strong> (led by <strong>Prof. Dr. V. T. Balamurugan</strong>), I led research teams working on <strong>Pann–Raga relationships</strong>, <strong>inter-song emotion modeling</strong>, and <strong>Thiruppugazh – <em>Thathakaram</em> rhythmic alignment</strong>.
+          At Bannari Amman Institute of Technology's <strong>Computational Epigraphy and Music Technology Lab</strong> (led by <strong>Prof. Dr. V. T. Balamurugan</strong>), I led research teams working on <strong>Pann–Raga correspondence</strong>, <strong>inter-song emotion modeling</strong>, and <strong>Thiruppugazh – <em>Thathakaram</em> rhythmic alignment</strong>.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="/projects/">Explore Projects</a>
@@ -64,11 +67,17 @@
       <div class="signal-top">
         <div class="signal-title">
           <span class="brand-dot"></span>
-          <span>F0(t) &amp; 5-Limit JI Swara Monitor · Hover to inspect cents</span>
+          <span>Live Carnatic F0(t) &amp; 5-Limit JI Swara Lab · Hover to inspect cents</span>
         </div>
         <div class="signal-controls">
+          <select id="raga-select" class="raga-select" aria-label="Select Pann or Raga">
+            <option value="thakkesi">Thakkesi / Kambhoji</option>
+            <option value="indalam">Indalam / Mayamalavagowla</option>
+            <option value="puraneermai">Puraneermai / Bhupalam</option>
+          </select>
           <span id="signal-readout" class="signal-readout">196.0 Hz | +0c | Sa</span>
-          <button id="play-signal" class="audio-btn" type="button">Play Contour (Web Audio)</button>
+          <button id="play-signal" class="audio-btn" type="button">Play Contour</button>
+          <button id="play-drone" class="audio-btn" type="button">Tanpura Drone</button>
         </div>
       </div>
       <canvas id="signal-canvas"></canvas>
@@ -127,7 +136,7 @@
     <div class="card-grid">
       <article class="project-card">
         <div>
-          <img class="project-thumb" src="assets/img/benchmark_v3_0.png" alt="Pann-Raga v3.0 LOSO confusion matrix and similarity margin">
+          <img class="project-thumb" src="assets/img/benchmark_v3_0.png?v=5" alt="Pann-Raga v3.0 LOSO confusion matrix and similarity margin">
           <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga</a></h3>
           <p>Interpretable 3-layer similarity model (Scale, Grammar, Ornament) for Tamil Pann &amp; Carnatic raga analysis with a bilingual Streamlit UI.</p>
           <p class="metric-line">LOSO Top-1: 45.92% | Top-3: 68.37% | Margin: +0.0473</p>
@@ -141,7 +150,7 @@
 
       <article class="project-card">
         <div>
-          <img class="project-thumb" src="assets/img/boundary_plot_960_1998.png" alt="RMVPE 1040 Hz register cliff sine sweep">
+          <img class="project-thumb" src="assets/img/boundary_plot_960_1998.png?v=5" alt="RMVPE 1040 Hz register cliff sine sweep">
           <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a></h3>
           <p>Empirical study of RMVPE's 1040 Hz vocal-ceiling cliff, multi-rate F0 correction patches, 48 kHz pYIN hybrid combiner, and RefineGAN rest fix.</p>
           <p class="metric-line">0% stock &gt;1045 Hz &rarr; 99.6–100% hybrid[rmvpe+pyin]</p>
@@ -155,7 +164,7 @@
 
       <article class="project-card">
         <div>
-          <img class="project-thumb" src="assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png" alt="Carnatic pitch and gamaka analysis plot">
+          <img class="project-thumb" src="assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png?v=5" alt="Carnatic pitch and gamaka analysis plot">
           <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic-Pitch-Tracking</a></h3>
           <p>High-resolution pYIN (<code>hop=256</code>) F0 extraction, circular Shruti estimation with Pa support, and gamaka-preserving visualization.</p>
           <p class="metric-line">Tonic Err: -1.3c | RMSE: 10.8–11.8c | RPA: 99.2%</p>
@@ -187,7 +196,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/signal-viz.js"></script>
-  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/script-morph.js?v=5"></script>
+  <script src="assets/js/signal-viz.js?v=5"></script>
+  <script src="assets/js/projects.js?v=5"></script>
 </body>
 </html>
