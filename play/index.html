@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="twilight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>play | Swara Ear Challenge — Dhayanithi A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css?v=6">
+  <script src="../assets/js/theme.js?v=6"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span><span><b>Dhayanithi</b> A</span></a>
+      <nav class="nav-links">
+        <a href="/">about</a>
+        <a href="/projects/">projects</a>
+        <a class="active" href="/play/">play</a>
+        <a href="/cv/">cv</a>
+        <a href="/talks/">talks</a>
+        <button id="theme-toggle" class="theme-btn" type="button">parchment</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <header class="hero-banner">
+      <span class="eyebrow">SVAROMANCE Audio Lab · Interactive Ear Training</span>
+      <h1 class="post-title" style="border-bottom: none;">Swara Ear Challenge</h1>
+      <p class="post-desc">
+        Synthesized in real time via Web Audio API on 5-limit Just Intonation ratios relative to <em>Sa</em> (220 Hz). Test your swara recognition or microtonal &plusmn;38c Shruti perception.
+      </p>
+    </header>
+
+    <section id="swara-game" class="game-panel">
+      <div class="game-header">
+        <div class="filter-bar" style="margin-bottom: 0;">
+          <button class="filter-btn active" type="button" data-game-mode="swara">Mode 1: Find the Swara</button>
+          <button class="filter-btn" type="button" data-game-mode="shruti">Mode 2: Shruti Detective (&plusmn;38c)</button>
+        </div>
+        <div class="game-hud">
+          <span id="game-round" class="hud-pill">Round 1/5</span>
+          <span id="game-score" class="hud-pill">Score 0/5</span>
+          <span id="game-streak" class="hud-pill">Streak 0</span>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <button id="game-replay" class="btn-primary" type="button">Play / Replay Audio</button>
+          <button id="game-next" class="btn-ghost" type="button" disabled>Next Round -&gt;</button>
+        </div>
+        <label class="gamaka-check">
+          <input id="game-gamaka" type="checkbox" checked>
+          <span>Add kampita gamaka</span>
+        </label>
+      </div>
+
+      <p id="game-status" class="game-status">Click "Play / Replay Audio" to hear the Sa reference and target Swara.</p>
+
+      <div id="game-grid" class="game-grid swara-grid"></div>
+
+      <div class="game-footer">
+        <div id="game-history" class="game-history"></div>
+        <button id="game-share" class="audio-btn" type="button" style="display:none;">Share Result</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Dhayanithi A · தயாநிதி ஆ · SVAROMANCE
+    </div>
+  </footer>
+
+  <script src="../assets/js/bg-resonance.js?v=6"></script>
+  <script src="../assets/js/swara-game.js?v=6"></script>
+</body>
+</html>

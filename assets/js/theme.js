@@ -2,7 +2,7 @@
   var saved = localStorage.getItem("theme");
   if (saved === "dark") saved = "twilight";
   if (saved === "light") saved = "parchment";
-  var initial = saved || "parchment";
+  var initial = saved || "twilight";
   document.documentElement.setAttribute("data-theme", initial);
 
   window.addEventListener("DOMContentLoaded", function () {

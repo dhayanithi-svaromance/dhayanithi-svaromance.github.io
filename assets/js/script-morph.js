@@ -1,14 +1,14 @@
 (function () {
   var SCRIPTS = [
     { lang: "English",    name: "Dhayanithi A",   brand: "SVAROMANCE" },
-    { lang: "தமிழ்",       name: "தயநிதி அ",      brand: "ஸ்வரோமன்ஸ்" },
-    { lang: "देवनागरी",   name: "धयानिधि अ",     brand: "स्वरोमैन्स" },
-    { lang: "తెలుగు",     name: "ధయానిధి అ",     brand: "స్వరోమన్స్" },
-    { lang: "ಕನ್ನಡ",      name: "ಧಯಾನಿధి ಅ",     brand: "ಸ್ವರೋಮ್ಯಾನ್ಸ್" },
-    { lang: "മലയാളം",    name: "ദയാനിധി അ",    brand: "സ്വരൊമാൻസ്" }
+    { lang: "தமிழ்",       name: "தயாநிதி ஆ",      brand: "ஸ்வரோமன்ஸ்" },
+    { lang: "देवनागरी",   name: "धयानिधि आ",     brand: "स्वरोमैन्स" },
+    { lang: "తెలుగు",     name: "ధయానిధి ఆ",     brand: "స్వరోమన్స్" },
+    { lang: "ಕನ್ನಡ",      name: "ಧಯಾನಿಧಿ ಆ",     brand: "ಸ್ವರೋಮ್ಯಾನ್ಸ್" },
+    { lang: "മലയാളം",    name: "ദയാനിധി ആ",    brand: "സ്വരൊമാൻസ്" }
   ];
 
-  var GLYPHS = "அஆஇஈஉஊஎஏஐஒஓகசடதபமயரலவழளறனअआइईउऊएऐओऔकखगघचजतदपबमयरलवशसह";
+  var GLYPHS = "அஆஇஈஉஊஎஏஐஒஓகசடதபமயரலவழளறனதயாநிதிआइईउऊएऐओऔकखगघचजतदपबमयरलवशसह";
 
   window.addEventListener("DOMContentLoaded", function () {
     var host = document.getElementById("script-morph-host");
