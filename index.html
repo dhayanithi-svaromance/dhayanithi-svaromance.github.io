@@ -1,72 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dhayanithi A</title>
+  <title>Dhayanithi A — Audio AI &amp; Indian Music Tech</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Slab:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
   <script src="assets/js/theme.js"></script>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="/"><b>Dhayanithi</b> A</a>
+      <a class="brand" href="/"><span class="brand-dot"></span><span><b>Dhayanithi</b> A</span></a>
       <nav class="nav-links">
         <a class="active" href="/">about</a>
         <a href="/projects/">projects</a>
         <a href="/cv/">cv</a>
         <a href="/talks/">talks</a>
-        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+        <button id="theme-toggle" class="theme-btn" type="button">light</button>
       </nav>
     </div>
   </header>
 
   <main class="container page-wrap">
     <header class="post-header">
-      <h1 class="post-title"><b>Dhayanithi</b> A</h1>
-      <p class="post-desc">Audio AI &amp; Music Tech Engineer · Intern at <a href="https://github.com/dhayanithi-svaromance">Pitch Innovations</a> · SVAROMANCE</p>
+      <span class="eyebrow">SVAROMANCE · Audio AI · Indian Music Computing</span>
+      <h1 class="post-title">Dhayanithi A</h1>
+      <p class="post-desc">
+        Audio AI &amp; Music Tech Engineer · Intern at <strong>Pitch Innovations</strong> · B.Tech AIML (2022–2026)
+      </p>
     </header>
 
-    <section class="about-grid">
-      <div>
+    <section class="hero-grid">
+      <div class="bio-card">
         <p>
-          I am an AI Audio and Music Technology engineer and researcher based in Tamil Nadu, India, currently interning at <strong>Pitch Innovations</strong> (Chennai). I completed my B.Tech in Artificial Intelligence and Machine Learning at <strong>Bannari Amman Institute of Technology</strong> (2022–2026).
+          I build signal-level audio models, Music Information Retrieval (MIR) systems, and developer tools focused on <strong>AI Audio</strong>, <strong>Agentic Audio Product Development</strong>, and <strong>Indian Classical Music</strong> (Carnatic &amp; Tamil <em>Pann</em> systems).
         </p>
         <p>
-          My work sits at the intersection of <strong>Music Information Retrieval (MIR)</strong>, <strong>AI Audio / Signal Processing</strong>, and <strong>Indian Classical Music</strong> (Carnatic and ancient Tamil <em>Pann</em> systems). Beyond models and DSP experiments, I focus on <strong>agentic audio product development</strong> and leading cross-disciplinary teams to turn research prototypes into reliable tools for musicians, annotators, and audio editors.
+          My work spans diagnosing neural <em>f</em><sub>0</sub> failure modes above vocal registers, modeling 5-limit Just Intonation &amp; <em>gamaka</em> dynamics, building distributed annotation workbenches, and leading cross-disciplinary teams from research prototype to shipped software.
         </p>
-        <p>
-          <strong>Research progression:</strong> Indian music representation (<em>Pann</em>, <em>raga</em>, Just Intonation, <em>gamaka</em>) &rarr; signal-level pitch &amp; vocoder analysis &rarr; corpus tooling &amp; evaluation &rarr; computational modeling of musical emotion and perception.
-        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/projects/">Explore Projects</a>
+          <a class="btn-ghost" href="/cv/">Academic CV</a>
+          <a class="btn-ghost" href="https://github.com/dhayanithi-svaromance">GitHub</a>
+          <a class="btn-ghost" href="https://pypi.org/user/dhayanithi-svaromance/">PyPI</a>
+          <a class="btn-ghost" href="https://huggingface.co/dhayanithi-svaromance">Hugging Face</a>
+        </div>
       </div>
 
-      <aside class="profile-box">
+      <aside class="profile-card">
         <img src="https://avatars.githubusercontent.com/u/121502806?v=4" alt="Dhayanithi A">
-        <div class="profile-caption">
-          Chennai / Erode<br>
-          Tamil Nadu, India<br>
-          dhayanithi.music28@gmail.com
+        <div class="profile-meta">
+          <strong>Pitch Innovations</strong> · Intern<br>
+          Chennai / Erode, India<br>
+          <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
         </div>
       </aside>
     </section>
 
-    <h2 class="section-heading">news</h2>
+    <section class="signal-panel" aria-label="Interactive F0 and Swara visualizer">
+      <div class="signal-top">
+        <div class="signal-title">
+          <span class="brand-dot"></span>
+          <span>F0(t) &amp; 5-Limit JI Swara Monitor · Hover to inspect cents</span>
+        </div>
+        <div class="signal-controls">
+          <span id="signal-readout" class="signal-readout">196.0 Hz | +0c | Sa</span>
+          <button id="play-signal" class="audio-btn" type="button">Play Contour (Web Audio)</button>
+        </div>
+      </div>
+      <canvas id="signal-canvas"></canvas>
+    </section>
+
+    <section class="stat-strip">
+      <div class="stat-box">
+        <div class="stat-val">45.92%</div>
+        <div class="stat-lbl">Pann-Raga v3.0 LOSO Top-1 (10 Panns, up from 31.63%)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">1040 Hz</div>
+        <div class="stat-lbl">RMVPE register cliff diagnosed &amp; fixed across C2–C8</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">-1.3c</div>
+        <div class="stat-lbl">Carnatic Shruti error · 99.2% RPA on synthetic gamakas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">PyPI</div>
+        <div class="stat-lbl">Shipped <code>voxsolo</code> bit-exact speaker isolation CLI</div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Recent Milestones</h2>
     <table class="news-table">
       <tbody>
         <tr>
           <td class="news-date">2026</td>
-          <td>Released <code>Pann-Raga</code> v3.0 with 5-limit Just Intonation swara modeling, circular Shruti/wrap-around fixes, and a reproducible Leave-One-Song-Out benchmark (45.92% Top-1 across 10 Panns, up from 31.63%).</td>
+          <td>Released <a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga v3.0</a> with 5-limit Just Intonation swaras, circular wrap fixes, and a reproducible 98-track benchmark (+3.2&times; similarity separation margin).</td>
         </tr>
         <tr>
           <td class="news-date">2026</td>
-          <td>Published <a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a> documenting the ~1040 Hz octave cliff, multi-rate F0 correction patches, 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code> combiner, and RefineGAN unvoiced-rest fix.</td>
+          <td>Published <a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a> isolating the 1040 &plusmn; 5 Hz octave cliff, multi-rate guides, 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code>, and a RefineGAN rest fix.</td>
         </tr>
         <tr>
           <td class="news-date">Aug 2026</td>
-          <td>Published <a href="https://pypi.org/project/voxsolo/">voxsolo</a> on PyPI for speaker diarization and bit-identical verbatim voice isolation with NLE/DAW timeline exports.</td>
+          <td>Published <a href="https://pypi.org/project/voxsolo/">voxsolo</a> on PyPI with sweep-line overlap muting, bit-identical verification, and Resolve/Premiere/Audacity timeline exports.</td>
         </tr>
         <tr>
           <td class="news-date">2026</td>
@@ -74,54 +114,52 @@
         </tr>
         <tr>
           <td class="news-date">2025</td>
-          <td>Presented a talk on <em>Source Separation for Indian Art Music</em> at <strong>ADCx India 2025</strong> and a <em>Gamaka Tracker</em> model at the <strong>HST Indian Music Workshop 2025</strong>.</td>
+          <td>Presented <em>Source Separation for Indian Art Music</em> at <strong>ADCx India 2025</strong> and a <em>Gamaka Tracker</em> model at the <strong>HST Indian Music Workshop 2025</strong>.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2 class="section-heading">selected projects</h2>
+    <h2 class="section-heading">Featured Systems</h2>
     <div class="card-grid">
       <article class="project-card">
         <div>
+          <img class="project-thumb" src="assets/img/benchmark_v3_0.png" alt="Pann-Raga v3.0 LOSO confusion matrix and similarity margin">
           <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga</a></h3>
-          <p>Three-layer Tamil Pann &amp; Carnatic raga similarity engine (Scale, Grammar, Ornament) with 5-limit JI swaras, bilingual UI, and LOSO evaluation.</p>
+          <p>Interpretable 3-layer similarity model (Scale, Grammar, Ornament) for Tamil Pann &amp; Carnatic raga analysis with a bilingual Streamlit UI.</p>
+          <p class="metric-line">LOSO Top-1: 45.92% | Top-3: 68.37% | Margin: +0.0473</p>
         </div>
         <div class="project-meta">
           <span class="pill">Indian MIR</span>
-          <span class="pill">45.92% Top-1</span>
+          <span class="pill">Parselmouth / CREPE</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Pann-Raga">GitHub</a>
         </div>
       </article>
 
       <article class="project-card">
         <div>
+          <img class="project-thumb" src="assets/img/boundary_plot_960_1998.png" alt="RMVPE 1040 Hz register cliff sine sweep">
           <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a></h3>
-          <p>Empirical study of RMVPE's 1040 Hz octave cliff, multi-rate speed/octave guides, 48 kHz pYIN hybrid combiner, and RefineGAN DSP fix.</p>
+          <p>Empirical study of RMVPE's 1040 Hz vocal-ceiling cliff, multi-rate F0 correction patches, 48 kHz pYIN hybrid combiner, and RefineGAN rest fix.</p>
+          <p class="metric-line">0% stock &gt;1045 Hz &rarr; 99.6–100% hybrid[rmvpe+pyin]</p>
         </div>
         <div class="project-meta">
           <span class="pill">Neural F0</span>
-          <span class="pill">RVC / DSP</span>
+          <span class="pill">PyTorch / DSP</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">GitHub</a>
         </div>
       </article>
 
       <article class="project-card">
         <div>
+          <img class="project-thumb" src="assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png" alt="Carnatic pitch and gamaka analysis plot">
           <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic-Pitch-Tracking</a></h3>
-          <p>pYIN (<code>hop=256</code>) F0 extraction, circular Shruti estimation with Pa support, and gamaka contour visualization (-1.3c tonic error on synthetic benchmark).</p>
+          <p>High-resolution pYIN (<code>hop=256</code>) F0 extraction, circular Shruti estimation with Pa support, and gamaka-preserving visualization.</p>
+          <p class="metric-line">Tonic Err: -1.3c | RMSE: 10.8–11.8c | RPA: 99.2%</p>
         </div>
         <div class="project-meta">
-          <span class="pill">F0 &amp; Shruti</span>
-          <span class="pill">99.2% RPA</span>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div>
-          <h3><a href="https://github.com/dhayanithi-svaromance/voxsolo">VoxSolo</a></h3>
-          <p>Speaker diarization + bit-identical verbatim voice isolation CLI with sweep-line overlap muting, EDL/SRT/Audacity exports, and HTML player.</p>
-        </div>
-        <div class="project-meta">
-          <span class="pill">PyPI</span>
-          <a href="https://dhayanithi-svaromance.github.io/voxsolo/">Live Demo</a>
+          <span class="pill">pYIN</span>
+          <span class="pill">Shruti / Gamaka</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">GitHub</a>
         </div>
       </article>
     </div>
@@ -131,14 +169,21 @@
       <a href="https://pypi.org/user/dhayanithi-svaromance/">PyPI</a>
       <a href="https://huggingface.co/dhayanithi-svaromance">Hugging Face</a>
       <a href="https://www.linkedin.com/in/dhayanithi-svaromance/">LinkedIn</a>
-      <a href="mailto:dhayanithi.music28@gmail.com">Email</a>
+      <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
     </div>
   </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+  </div>
 
   <footer class="site-footer">
     <div class="container">
       &copy; 2026 Dhayanithi A · SVAROMANCE — Where Sound Meets Emotion.
     </div>
   </footer>
+
+  <script src="assets/js/signal-viz.js"></script>
+  <script src="assets/js/projects.js"></script>
 </body>
 </html>

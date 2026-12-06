@@ -1,119 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>projects | Dhayanithi A</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Slab:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/main.css">
   <script src="../assets/js/theme.js"></script>
 </head>
 <body>
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="/"><b>Dhayanithi</b> A</a>
+      <a class="brand" href="/"><span class="brand-dot"></span><span><b>Dhayanithi</b> A</span></a>
       <nav class="nav-links">
         <a href="/">about</a>
         <a class="active" href="/projects/">projects</a>
         <a href="/cv/">cv</a>
         <a href="/talks/">talks</a>
-        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+        <button id="theme-toggle" class="theme-btn" type="button">light</button>
       </nav>
     </div>
   </header>
 
   <main class="container page-wrap">
     <header class="post-header">
-      <h1 class="post-title">projects</h1>
-      <p class="post-desc">Research prototypes, corpus tooling, and audio engineering software.</p>
+      <span class="eyebrow">Reproducible Research &amp; Audio Software</span>
+      <h1 class="post-title">Projects</h1>
+      <p class="post-desc">Click any diagnostic plot to inspect full resolution, or filter by domain.</p>
     </header>
 
-    <h2 class="section-heading">Sound &amp; Music Computing (MIR &amp; Pitch)</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+      <button class="filter-btn" type="button" data-filter="mir">Indian MIR</button>
+      <button class="filter-btn" type="button" data-filter="f0">Neural F0 &amp; DSP</button>
+      <button class="filter-btn" type="button" data-filter="speech">Speech &amp; Tooling</button>
+    </div>
+
     <div class="card-grid">
-      <article class="project-card">
+      <article class="project-card" data-cat="mir">
         <div>
+          <img class="project-thumb" src="../assets/img/benchmark_v3_0.png" alt="Pann-Raga v3.0 LOSO Confusion Matrix">
           <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga (Pann Identifier)</a></h3>
-          <p>Interpretable 3-layer similarity model (Scale 0.40, Grammar 0.40, Ornament 0.20) mapping ancient Tamil Panns to Carnatic ragas. v3.0 introduces 5-limit Just Intonation centers, circular wrap-around distance, NaN unvoiced masking, and steadiness-weighted tonic estimation.</p>
-          <p><strong>Benchmark (98 tracks, 10 Panns):</strong> 45.92% LOSO Top-1 (vs 31.63% v2.0), 68.37% Top-3, 0.416 Macro-F1, +0.0473 similarity margin.</p>
+          <p>Three-layer Tamil Pann &amp; Carnatic raga similarity engine (Scale 0.40, Grammar 0.40, Ornament 0.20) with 5-limit Just Intonation centers, circular wrap-around distance, NaN unvoiced masking, and steadiness-weighted tonic detection.</p>
+          <p class="metric-line">98 tracks / 10 Panns · Top-1: 45.92% (vs 31.63%) · Top-3: 68.37% · Margin +0.0473</p>
         </div>
         <div class="project-meta">
           <span class="pill">Python</span>
           <span class="pill">Parselmouth / CREPE</span>
           <span class="pill">Streamlit</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Pann-Raga">Repo</a>
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card" data-cat="f0">
         <div>
+          <img class="project-thumb" src="../assets/img/methods_dt3_tail_overlay.png" alt="RMVPE corrected vs stock F0 contour overlay">
           <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a></h3>
-          <p>Empirical study diagnosing why stock RMVPE fails at 1040 &plusmn; 5 Hz (0% correct frames 1045–1998 Hz, 402&times; subharmonic salience inversion). Provides multi-rate octave/speed-up guides, a 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code> combiner, and a RefineGAN rest-noise fix extracted cleanly from <a href="https://github.com/dhayanithi-svaromance/Applio">Applio</a>.</p>
+          <p>Empirical study isolating why bundled RMVPE checkpoints fail at 1040 &plusmn; 5 Hz (0% correct frames 1045–1998 Hz; 402&times; subharmonic salience inversion). Includes multi-rate guides, 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code>, and a RefineGAN rest fix.</p>
+          <p class="metric-line">772-line pytest suite · 6 patches · 6 diagnostic plots</p>
         </div>
         <div class="project-meta">
           <span class="pill">PyTorch</span>
           <span class="pill">RMVPE / pYIN</span>
-          <span class="pill">Git Patches</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">Research</a>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Applio">Fork</a>
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card" data-cat="mir f0">
         <div>
+          <img class="project-thumb" src="../assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png" alt="Carnatic Pitch and Gamaka Analysis">
           <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic-Pitch-Tracking</a></h3>
-          <p>Tonic-aware pitch tracker for Carnatic music using pYIN (<code>hop=256</code>), confidence-weighted circular Shruti estimation with Pa validation, tolerance-gated swara segmentation, and 3-panel gamaka plots. Synthetic benchmark: -1.3c tonic error, 10.8–11.8c RMSE.</p>
+          <p>Tonic-aware pitch tracker for Carnatic music using pYIN (<code>hop=256</code>), confidence-weighted circular Shruti estimation with Pa support, tolerance-gated swara segmentation, and 3-panel gamaka plots.</p>
+          <p class="metric-line">5-tonic synthetic kampita benchmark · -1.3c tonic err · 99.2% 50c RPA</p>
         </div>
         <div class="project-meta">
           <span class="pill">Librosa pYIN</span>
           <span class="pill">SciPy</span>
           <span class="pill">Streamlit</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Repo</a>
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card" data-cat="mir speech">
         <div>
           <h3><a href="https://github.com/dhayanithi-svaromance/Song-Metadata-Annotator-app">Song Metadata Annotator (v4)</a></h3>
-          <p>Offline Flask + SQLite + WaveSurfer workbench designed for non-technical musicologists and distributed teams to annotate ragam, thalam, pann, multi-range elements (alapana, niraval, kalpanaswaram, sangathi), motifs, and emotions, with MD5-matched database merging.</p>
+          <p>Offline Flask + SQLite + WaveSurfer workbench built for non-technical musicology teams to label ragam, thalam, pann, multi-range elements (alapana, niraval, kalpanaswaram, sangathi), motifs, and emotions, with MD5-matched database merging.</p>
+          <p class="metric-line">Distributed {user}.db &rarr; master.db + inter-annotator hash matching</p>
         </div>
         <div class="project-meta">
           <span class="pill">Flask</span>
           <span class="pill">SQLite</span>
           <span class="pill">WaveSurfer.js</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Song-Metadata-Annotator-app">Repo</a>
         </div>
       </article>
-    </div>
 
-    <h2 class="section-heading">Audio Engineering &amp; Speech Alignment</h2>
-    <div class="card-grid">
-      <article class="project-card">
+      <article class="project-card" data-cat="speech f0">
         <div>
           <h3><a href="https://github.com/dhayanithi-svaromance/voxsolo">VoxSolo</a></h3>
-          <p>Speaker diarization + verbatim voice isolation CLI. Uses sweep-line overlap muting and copies target speaker samples bit-identically with <code>--verify</code> sample checks, NLE/DAW exports (EDL, SRT, VTT, Audacity labels), and an HTML review player.</p>
+          <p>Speaker diarization + verbatim bit-identical voice isolation CLI. Uses sweep-line overlap muting, verifies sample-level identity (<code>--verify</code>), and exports Resolve/Premiere/Audacity timelines plus an interactive HTML review player.</p>
+          <p class="metric-line">Published on PyPI · CI test suite · Live HTML demo</p>
         </div>
         <div class="project-meta">
-          <a class="pill" href="https://pypi.org/project/voxsolo/">PyPI</a>
-          <a class="pill" href="https://dhayanithi-svaromance.github.io/voxsolo/">Live Demo</a>
-          <span class="pill">Pyannote / FFmpeg</span>
+          <a class="pill pill-link" href="https://pypi.org/project/voxsolo/">PyPI</a>
+          <a class="pill pill-link" href="https://dhayanithi-svaromance.github.io/voxsolo/">Live Demo</a>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/voxsolo">Repo</a>
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card" data-cat="speech mir">
         <div>
           <h3><a href="https://github.com/dhayanithi-svaromance/Tamil-Lyrics-Sync-Player">Tamil-Lyrics-Sync-Player</a></h3>
-          <p>Silero VAD pre-gating + Montreal Forced Aligner TextGrid-to-JSON pipeline paired with a real-time synchronized web lyrics player. VAD gating improved test-excerpt SNR by +1.59 dB and reduced phone-duration deviation by 31.2%.</p>
+          <p>Silero VAD pre-gating + Montreal Forced Aligner TextGrid-to-JSON pipeline paired with a real-time synchronized web lyrics player for Tamil classical vocal tracks.</p>
+          <p class="metric-line">+1.59 dB SNR gain · -31.2% phone-duration deviation</p>
         </div>
         <div class="project-meta">
           <span class="pill">Silero VAD</span>
           <span class="pill">MFA TextGrid</span>
-          <span class="pill">HTML/JS</span>
+          <a class="pill pill-link" href="https://github.com/dhayanithi-svaromance/Tamil-Lyrics-Sync-Player">Repo</a>
         </div>
       </article>
     </div>
   </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+  </div>
 
   <footer class="site-footer">
     <div class="container">
       &copy; 2026 Dhayanithi A · <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
     </div>
   </footer>
+
+  <script src="../assets/js/projects.js"></script>
 </body>
 </html>
