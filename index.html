@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhayanithi A — Audio AI &amp; Indian Music Computing Research</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">SVAROMANCE · Audio AI &amp; Music Information Retrieval</p>
+      <h1>Dhayanithi A</h1>
+      <p class="subtitle">
+        Intern at <strong>Pitch Innovations</strong> (Chennai, India). Working at the intersection of
+        <strong>AI Audio</strong>, <strong>Agentic Audio Product Development</strong>, and
+        <strong>Indian Music Technology</strong> (Carnatic &amp; Tamil Pann MIR).
+      </p>
+      <nav class="links">
+        <a href="https://github.com/dhayanithi-svaromance">GitHub</a>
+        <a href="https://pypi.org/user/dhayanithi-svaromance/">PyPI</a>
+        <a href="https://huggingface.co/dhayanithi-svaromance">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/dhayanithi-svaromance/">LinkedIn</a>
+        <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Research Direction</h2>
+      <p>
+        My research progression connects culturally grounded music representation with signal-level audio modeling:
+      </p>
+      <ol class="progression">
+        <li><strong>Indian Music Representation</strong> — Computational modeling of Tamil Pann and Carnatic <em>raga</em> structure, Just Intonation / 22-shruti pitch spaces, and modal grammar.</li>
+        <li><strong>Musical Signal Analysis</strong> — Tonic-aware <em>f</em><sub>0</sub> estimation, neural pitch-tracker failure analysis above vocal registers, <em>gamaka</em> dynamics, and forced lyric alignment.</li>
+        <li><strong>Computational MIR &amp; Corpus Engineering</strong> — Building distributed annotation workflows, reproducible evaluation benchmarks, and interpretable similarity models.</li>
+        <li><strong>Future Direction</strong> — Computational modeling of Indian musical emotion (<em>rasa</em>), expressive micro-timing/ornamentation, and human perception.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Selected Research &amp; Engineering</h2>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga — Tamil Pann &amp; Carnatic Raga Similarity Engine</a></h3>
+          <span class="tag">Indian MIR · Research Prototype</span>
+        </div>
+        <p>
+          Three-layer interpretable model (<strong>Scale 0.40</strong>, <strong>Grammar 0.40</strong>, <strong>Ornament 0.20</strong>) with 5-limit Just Intonation swara bins, circular pitch-class scoring, steadiness-weighted <em>Sa</em>/<em>Pa</em>/<em>Ma</em> tonic estimation, and 2–12 Hz <em>gamaka</em> bandpass features.
+        </p>
+        <p class="metrics">
+          Leave-One-Song-Out benchmark (98 tracks, 10 Panns): <strong>45.92% Top-1</strong> (up from 31.63% v2.0), <strong>68.37% Top-3</strong>, Macro-F1 <strong>0.416</strong>, similarity margin <strong>+0.0473</strong> (3.2&times; wider).
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE Register-Cliff Diagnosis &amp; Multi-Rate F0 Correction</a></h3>
+          <span class="tag">Signal Processing · Neural F0</span>
+        </div>
+        <p>
+          Empirical investigation isolating why bundled RMVPE checkpoints fail at <strong>1040 &plusmn; 5 Hz</strong> (0% correct frames on 1045–1998 Hz sine sweeps; 402&times; subharmonic salience inversion traced to vocal training ceilings near C6). Includes multi-rate octave-down/speed-up guides, a 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code> consensus combiner, and a RefineGAN unvoiced-rest fix.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic Pitch &amp; Gamaka Tracking</a></h3>
+          <span class="tag">F0 · Shruti · Visualization</span>
+        </div>
+        <p>
+          High-resolution pYIN pitch extraction (<code>hop=256</code>), confidence-weighted circular Shruti estimation with <em>Pa</em> support, and tolerance-gated swara segmentation preserving continuous <em>gamaka</em> trajectories.
+        </p>
+        <p class="metrics">
+          Synthetic <em>kampita</em>-gamaka benchmark across 5 tonics: <strong>&minus;1.3 cents</strong> tonic error, <strong>10.8–11.8 cents</strong> <em>f</em><sub>0</sub> RMSE, <strong>99.1–99.3%</strong> 50-cent RPA.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/Song-Metadata-Annotator-app">Song Metadata Annotator (v4)</a></h3>
+          <span class="tag">Corpus Tooling · Dataset Schema</span>
+        </div>
+        <p>
+          Offline Flask + SQLite + WaveSurfer workbench built for non-technical musicologists and annotators to label <em>ragam</em>, <em>thalam</em>, <em>pann</em>, multi-range structural elements (<em>alapana</em>, <em>niraval</em>, <em>kalpanaswaram</em>, <em>sangathi</em>), motifs, and emotions, with MD5-based distributed database merging for inter-annotator agreement studies.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/voxsolo">VoxSolo — Verbatim Voice Isolation CLI</a></h3>
+          <span class="tag">PyPI · Audio Engineering</span>
+        </div>
+        <p>
+          Speaker diarization and bit-identical stem isolation tool (no generative resynthesis; sweep-line overlap silencing, sample-level verification, CMX 3600 EDL/SRT/Audacity exports, and an interactive HTML review player).
+          <a href="https://pypi.org/project/voxsolo/">PyPI</a> · <a href="https://dhayanithi-svaromance.github.io/voxsolo/">Live Demo</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3><a href="https://github.com/dhayanithi-svaromance/Tamil-Lyrics-Sync-Player">Tamil Lyrics Sync Player</a></h3>
+          <span class="tag">Speech-to-Singing Alignment</span>
+        </div>
+        <p>
+          Silero VAD pre-gating + Montreal Forced Aligner pipeline for Tamil classical vocal tracks, improving excerpt SNR by <strong>+1.59 dB</strong> and cutting phone-duration deviation by <strong>31.2%</strong>.
+        </p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Academic Background &amp; Collaborative Work</h2>
+      <ul class="plain-list">
+        <li>
+          <strong>Co-authored Study — Pann Isai System (WIMAGA / ICASSP 2025 Context):</strong>
+          <em>Computational Analysis and Classification of The Pann Isai System of Indian Art Music</em>
+          (Balamurugan Varadarajan, Dhayanithi Arumugam, Meenakshi V — Centre for Computational Epigraphy and Music Technology).
+          Collected 735 Othuvar vocal segments (12.5 hours, 3 Panns) and evaluated CompIAM pitch contours alongside MFCC + CNN/RNN/LSTM baselines, motivating the shift toward interpretable microtonal &amp; phrase-level MIR in <code>Pann-Raga</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Leadership</h2>
+      <ul class="plain-list">
+        <li><strong>AI Audio &amp; Agentic Product Development:</strong> Multi-stage audio pipelines, neural F0 &amp; vocoder diagnostics, agent-assisted evaluation/automation workflows, production CLIs &amp; desktop/web tooling.</li>
+        <li><strong>Indian Music Technology:</strong> Carnatic &amp; Tamil Pann modal analysis, circular Shruti estimation, Just Intonation &amp; <em>gamaka</em> modeling, forced alignment.</li>
+        <li><strong>Leadership &amp; Team Management:</strong> Coordinating cross-disciplinary teams of engineers, musicologists, and distributed annotators; scoping research prototypes into reproducible tools and open-source PRs.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Dhayanithi A · Chennai, India · <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a></p>
+    </footer>
+  </main>
+</body>
+</html>
