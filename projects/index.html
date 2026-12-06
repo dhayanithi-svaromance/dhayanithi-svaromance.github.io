@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projects | Dhayanithi A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Roboto+Slab:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/"><b>Dhayanithi</b> A</a>
+      <nav class="nav-links">
+        <a href="/">about</a>
+        <a class="active" href="/projects/">projects</a>
+        <a href="/cv/">cv</a>
+        <a href="/talks/">talks</a>
+        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrap">
+    <header class="post-header">
+      <h1 class="post-title">projects</h1>
+      <p class="post-desc">Research prototypes, corpus tooling, and audio engineering software.</p>
+    </header>
+
+    <h2 class="section-heading">Sound &amp; Music Computing (MIR &amp; Pitch)</h2>
+    <div class="card-grid">
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga (Pann Identifier)</a></h3>
+          <p>Interpretable 3-layer similarity model (Scale 0.40, Grammar 0.40, Ornament 0.20) mapping ancient Tamil Panns to Carnatic ragas. v3.0 introduces 5-limit Just Intonation centers, circular wrap-around distance, NaN unvoiced masking, and steadiness-weighted tonic estimation.</p>
+          <p><strong>Benchmark (98 tracks, 10 Panns):</strong> 45.92% LOSO Top-1 (vs 31.63% v2.0), 68.37% Top-3, 0.416 Macro-F1, +0.0473 similarity margin.</p>
+        </div>
+        <div class="project-meta">
+          <span class="pill">Python</span>
+          <span class="pill">Parselmouth / CREPE</span>
+          <span class="pill">Streamlit</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a></h3>
+          <p>Empirical study diagnosing why stock RMVPE fails at 1040 &plusmn; 5 Hz (0% correct frames 1045–1998 Hz, 402&times; subharmonic salience inversion). Provides multi-rate octave/speed-up guides, a 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code> combiner, and a RefineGAN rest-noise fix extracted cleanly from <a href="https://github.com/dhayanithi-svaromance/Applio">Applio</a>.</p>
+        </div>
+        <div class="project-meta">
+          <span class="pill">PyTorch</span>
+          <span class="pill">RMVPE / pYIN</span>
+          <span class="pill">Git Patches</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic-Pitch-Tracking</a></h3>
+          <p>Tonic-aware pitch tracker for Carnatic music using pYIN (<code>hop=256</code>), confidence-weighted circular Shruti estimation with Pa validation, tolerance-gated swara segmentation, and 3-panel gamaka plots. Synthetic benchmark: -1.3c tonic error, 10.8–11.8c RMSE.</p>
+        </div>
+        <div class="project-meta">
+          <span class="pill">Librosa pYIN</span>
+          <span class="pill">SciPy</span>
+          <span class="pill">Streamlit</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/Song-Metadata-Annotator-app">Song Metadata Annotator (v4)</a></h3>
+          <p>Offline Flask + SQLite + WaveSurfer workbench designed for non-technical musicologists and distributed teams to annotate ragam, thalam, pann, multi-range elements (alapana, niraval, kalpanaswaram, sangathi), motifs, and emotions, with MD5-matched database merging.</p>
+        </div>
+        <div class="project-meta">
+          <span class="pill">Flask</span>
+          <span class="pill">SQLite</span>
+          <span class="pill">WaveSurfer.js</span>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-heading">Audio Engineering &amp; Speech Alignment</h2>
+    <div class="card-grid">
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/voxsolo">VoxSolo</a></h3>
+          <p>Speaker diarization + verbatim voice isolation CLI. Uses sweep-line overlap muting and copies target speaker samples bit-identically with <code>--verify</code> sample checks, NLE/DAW exports (EDL, SRT, VTT, Audacity labels), and an HTML review player.</p>
+        </div>
+        <div class="project-meta">
+          <a class="pill" href="https://pypi.org/project/voxsolo/">PyPI</a>
+          <a class="pill" href="https://dhayanithi-svaromance.github.io/voxsolo/">Live Demo</a>
+          <span class="pill">Pyannote / FFmpeg</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <h3><a href="https://github.com/dhayanithi-svaromance/Tamil-Lyrics-Sync-Player">Tamil-Lyrics-Sync-Player</a></h3>
+          <p>Silero VAD pre-gating + Montreal Forced Aligner TextGrid-to-JSON pipeline paired with a real-time synchronized web lyrics player. VAD gating improved test-excerpt SNR by +1.59 dB and reduced phone-duration deviation by 31.2%.</p>
+        </div>
+        <div class="project-meta">
+          <span class="pill">Silero VAD</span>
+          <span class="pill">MFA TextGrid</span>
+          <span class="pill">HTML/JS</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Dhayanithi A · <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
