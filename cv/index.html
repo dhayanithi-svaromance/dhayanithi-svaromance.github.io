@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css?v=13">
-  <script src="../assets/js/theme.js?v=13"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=14">
+  <script src="../assets/js/theme.js?v=14"></script>
 </head>
 <body>
   <header class="navbar">
@@ -25,14 +25,8 @@
   </header>
 
   <main class="container page-wrap">
-    <header class="post-header cv-header-bar">
-      <div>
-        <h1 class="post-title screen-only">Curriculum Vitae</h1>
-        <div class="print-only print-only-block">
-          <div class="eyebrow">Curriculum Vitae</div>
-          <div class="post-title">Dhayanithi A</div>
-        </div>
-      </div>
+    <header class="post-header cv-header-bar screen-only">
+      <h1 class="post-title">Curriculum Vitae</h1>
       <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
     </header>
 
@@ -50,7 +44,20 @@
         </ul>
       </aside>
 
-      <div>
+      <table class="print-sheet">
+        <thead class="print-spacer-head"><tr><td class="print-spacer-cell"></td></tr></thead>
+        <tfoot class="print-spacer-foot"><tr><td class="print-spacer-cell"></td></tr></tfoot>
+        <tbody class="print-sheet-body">
+          <tr class="print-sheet-row print-only-row">
+            <td class="print-sheet-cell">
+              <header class="post-header">
+                <div class="eyebrow">Curriculum Vitae</div>
+                <div class="post-title">Dhayanithi A</div>
+              </header>
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="basics" class="cv-card">
           <h3 class="cv-card-title">Basics</h3>
           <table class="cv-table">
@@ -87,7 +94,10 @@
             </tbody>
           </table>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="experience" class="cv-card">
           <h3 class="cv-card-title">Industry &amp; Research Experience</h3>
 
@@ -121,7 +131,10 @@
             </div>
           </div>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="education" class="cv-card">
           <h3 class="cv-card-title">Education</h3>
 
@@ -150,7 +163,10 @@
             </div>
           </div>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="projects" class="cv-card">
           <h3 class="cv-card-title">Selected Research &amp; Software Projects</h3>
 
@@ -215,7 +231,10 @@
             </div>
           </div>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="talks" class="cv-card">
           <h3 class="cv-card-title">Talks, Service &amp; Workshops</h3>
 
@@ -269,7 +288,10 @@
             </div>
           </div>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="skills" class="cv-card">
           <h3 class="cv-card-title">Skills &amp; Leadership</h3>
           <div class="skills-grid">
@@ -291,7 +313,10 @@
             </div>
           </div>
         </section>
-
+            </td>
+          </tr>
+          <tr class="print-sheet-row">
+            <td class="print-sheet-cell">
         <section id="interests" class="cv-card">
           <h3 class="cv-card-title">Musical &amp; Research Interests</h3>
           <ul class="cv-bullets">
@@ -299,7 +324,10 @@
             <li><strong>Research Interests:</strong> Indian classical &amp; Tamil Pann MIR, 24-shruti microtonal analysis and cross-cultural world music comparison, Music Emotion Recognition, rhythmic alignment, and speech/translation audio tools.</li>
           </ul>
         </section>
-      </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </main>
 

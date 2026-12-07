@@ -1200,9 +1200,22 @@ h2.section-heading::before {
   }
 }
 
+.print-sheet,
+.print-sheet-body,
+.print-sheet-row,
+.print-sheet-cell {
+  display: block;
+}
+
+.print-spacer-head,
+.print-spacer-foot,
+.print-only-row {
+  display: none;
+}
+
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 0;
 }
 
 .print-only {
@@ -1214,12 +1227,13 @@ h2.section-heading::before {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  body {
-    padding-top: 0;
+  html, body {
+    margin: 0;
+    padding: 0;
     background: #ffffff;
     background-image: none;
     color: #111827;
-    font-size: 9.2pt;
+    font-size: 9pt;
     line-height: 1.42;
   }
   .navbar, .cv-toc, .print-btn, .site-footer {
@@ -1231,6 +1245,36 @@ h2.section-heading::before {
   }
   .page-wrap {
     padding: 0;
+  }
+  .print-sheet {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .print-spacer-head {
+    display: table-header-group;
+  }
+  .print-spacer-foot {
+    display: table-footer-group;
+  }
+  .print-spacer-cell {
+    height: 13mm;
+    padding: 0;
+  }
+  .print-sheet-body {
+    display: table-row-group;
+  }
+  .print-sheet-row {
+    display: table-row;
+    break-inside: auto;
+  }
+  .print-only-row {
+    display: table-row;
+  }
+  .print-sheet-cell {
+    display: table-cell;
+    padding: 0 15mm;
+    vertical-align: top;
   }
   .post-header {
     margin-bottom: 9pt;
@@ -1285,8 +1329,8 @@ h2.section-heading::before {
   }
   .cv-entry {
     display: grid !important;
-    grid-template-columns: 106px minmax(0, 1fr) !important;
-    gap: 10pt;
+    grid-template-columns: 124px minmax(0, 1fr) !important;
+    gap: 11pt;
     padding: 4.5pt 0;
     border-bottom: 0.5pt solid #e5e7eb;
     break-inside: avoid;
