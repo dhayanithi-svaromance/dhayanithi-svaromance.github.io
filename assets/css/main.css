@@ -723,6 +723,12 @@ h2.section-heading::before {
   background: #ffffff;
 }
 
+.project-thumb-dark {
+  background: #140c08;
+  object-fit: contain;
+  padding: 0.25rem;
+}
+
 .project-card h3 {
   margin: 0 0 0.4rem;
   font-size: 1.08rem;

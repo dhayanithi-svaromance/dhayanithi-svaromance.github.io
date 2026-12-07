@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css?v=10">
-  <script src="../assets/js/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../assets/css/main.css?v=11">
+  <script src="../assets/js/theme.js?v=11"></script>
 </head>
 <body>
   <header class="navbar">
@@ -41,19 +41,21 @@
     <div class="card-grid">
       <article class="project-card" data-cat="f0 mir">
         <div>
-          <h3>Melody Masters (AI Model Team) @ Pitch Innovations</h3>
+          <img class="project-thumb project-thumb-dark" src="../assets/img/melody-masters.webp?v=11" alt="Melody Masters AI plugin by Pitch Innovations">
+          <h3><a href="https://www.pitchinnovations.com/products/melody-masters">Melody Masters (AI Model Team) @ Pitch Innovations</a></h3>
           <p>Contributed to building the AI model powering Melody Masters, an AI-powered music plugin, over roughly a year of experimentation and audio engineering within the AI team at Pitch Innovations (Chennai).</p>
           <p class="metric-line">Industry Production · AI Team Contribution · Pitch Innovations</p>
         </div>
         <div class="project-meta">
           <span class="pill">AI Audio Plugin</span>
           <span class="pill">Team Contribution</span>
+          <a class="pill pill-link" href="https://www.pitchinnovations.com/products/melody-masters">Product</a>
         </div>
       </article>
 
       <article class="project-card" data-cat="mir">
         <div>
-          <img class="project-thumb" src="../assets/img/benchmark_v3_0.png?v=10" alt="Pann-Raga v3.0 LOSO Confusion Matrix">
+          <img class="project-thumb" src="../assets/img/benchmark_v3_0.png?v=11" alt="Pann-Raga v3.0 LOSO Confusion Matrix">
           <h3><a href="https://github.com/dhayanithi-svaromance/Pann-Raga">Pann-Raga (Pann Identifier)</a></h3>
           <p>Three-layer Tamil Pann &amp; Carnatic raga similarity engine (Scale 0.40, Grammar 0.40, Ornament 0.20) with 5-limit Just Intonation centers, circular wrap-around distance, NaN unvoiced masking, and steadiness-weighted tonic detection.</p>
           <p class="metric-line">98 tracks / 10 Panns · Top-1: 45.92% (vs 31.63%) · Top-3: 68.37% · Margin +0.0473</p>
@@ -68,10 +70,10 @@
 
       <article class="project-card" data-cat="f0">
         <div>
-          <img class="project-thumb" src="../assets/img/methods_dt3_tail_overlay.png?v=10" alt="RMVPE corrected vs stock F0 contour overlay">
+          <img class="project-thumb" src="../assets/img/methods_dt3_tail_overlay.png?v=11" alt="RMVPE corrected vs stock F0 contour overlay">
           <h3><a href="https://github.com/dhayanithi-svaromance/RMVPE-Register-Research">RMVPE-Register-Research</a></h3>
-          <p>Empirical study isolating why bundled RMVPE checkpoints fail at 1040 &plusmn; 5 Hz (0% correct frames 1045–1998 Hz; 402&times; subharmonic salience inversion). Includes multi-rate guides, 48 kHz pYIN + <code>hybrid[rmvpe+pyin]</code>, and a RefineGAN rest fix.</p>
-          <p class="metric-line">772-line pytest suite · 6 patches · 6 diagnostic plots</p>
+          <p>Diagnostic study explaining why vocal-trained pitch models like RMVPE mispredict octaves above ~1040 Hz on flute or violin, paired with multi-rate audio resampling guides and a pYIN hybrid fallback across C2–C8.</p>
+          <p class="metric-line">Sine-sweep diagnostics · Multi-rate octave fix · Hybrid pYIN fallback</p>
         </div>
         <div class="project-meta">
           <span class="pill">PyTorch</span>
@@ -83,7 +85,7 @@
 
       <article class="project-card" data-cat="mir f0">
         <div>
-          <img class="project-thumb" src="../assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png?v=10" alt="Carnatic Pitch and Gamaka Analysis">
+          <img class="project-thumb" src="../assets/img/Raga_MMG_Aroh_Avaroh_Gamaka_analysis.png?v=11" alt="Carnatic Pitch and Gamaka Analysis">
           <h3><a href="https://github.com/dhayanithi-svaromance/Carnatic-Pitch-Tracking">Carnatic-Pitch-Tracking</a></h3>
           <p>Tonic-aware pitch tracker for Carnatic music using pYIN (<code>hop=256</code>), confidence-weighted circular Shruti estimation with Pa support, tolerance-gated swara segmentation, and 3-panel gamaka plots.</p>
           <p class="metric-line">5-tonic synthetic kampita benchmark · -1.3c tonic err · 99.2% 50c RPA</p>
@@ -144,10 +146,10 @@
 
   <footer class="site-footer">
     <div class="container">
-      &copy; 2026 Dhayanithi A · தயாநிதி ஆ · SVAROMANCE · <a href="/play/">Swara Puzzle</a> · <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
+      &copy; 2026 Dhayanithi A · தயாநிதி ஆ · <a href="/play/">Swara Puzzle</a> · <a href="mailto:dhayanithi.music28@gmail.com">dhayanithi.music28@gmail.com</a>
     </div>
   </footer>
 
-  <script src="../assets/js/projects.js?v=10"></script>
+  <script src="../assets/js/projects.js?v=11"></script>
 </body>
 </html>
