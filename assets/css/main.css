@@ -1200,22 +1200,9 @@ h2.section-heading::before {
   }
 }
 
-.print-sheet,
-.print-sheet-body,
-.print-sheet-row,
-.print-sheet-cell {
-  display: block;
-}
-
-.print-spacer-head,
-.print-spacer-foot,
-.print-only-row {
-  display: none;
-}
-
 @page {
   size: A4;
-  margin: 0;
+  margin: 11mm 13mm;
 }
 
 .print-only {
@@ -1241,40 +1228,10 @@ h2.section-heading::before {
   }
   .container {
     max-width: 100%;
-    padding: 0;
+    padding: 0 7mm;
   }
   .page-wrap {
-    padding: 0;
-  }
-  .print-sheet {
-    display: table;
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .print-spacer-head {
-    display: table-header-group;
-  }
-  .print-spacer-foot {
-    display: table-footer-group;
-  }
-  .print-spacer-cell {
-    height: 13mm;
-    padding: 0;
-  }
-  .print-sheet-body {
-    display: table-row-group;
-  }
-  .print-sheet-row {
-    display: table-row;
-    break-inside: auto;
-  }
-  .print-only-row {
-    display: table-row;
-  }
-  .print-sheet-cell {
-    display: table-cell;
-    padding: 0 15mm;
-    vertical-align: top;
+    padding: 4mm 0;
   }
   .post-header {
     margin-bottom: 9pt;
@@ -1395,8 +1352,9 @@ h2.section-heading::before {
     padding: 0 2pt;
   }
   a {
-    color: #111827;
-    text-decoration: none;
+    color: #164d54;
+    text-decoration: underline;
+    text-underline-offset: 1.5pt;
   }
   .print-only {
     display: inline;
